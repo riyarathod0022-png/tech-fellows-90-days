@@ -1,12 +1,12 @@
-# Day 13 Mini Project – Registration Form Spacing
+Day 13 Mini Project – Registration Form Spacing
 
-## About This Project
+About This Project
 
 This mini project is part of the Tech Fellows 90-Day MERN Internship.
 
 The project focuses on improving a Student Registration Form using CSS Box Model concepts and proper spacing techniques.
 
-## Project Features
+Project Features
 
 - Clean and centered registration form
 - Consistent spacing between form fields
@@ -16,7 +16,7 @@ The project focuses on improving a Student Registration Form using CSS Box Model
 - Responsive mobile layout
 - Box Model inspection using DevTools
 
-## Concepts Covered
+Concepts Covered
 
 - CSS Global Reset
 - Box-sizing: Border-box
@@ -27,16 +27,15 @@ The project focuses on improving a Student Registration Form using CSS Box Model
 - Responsive Design
 - Browser DevTools Inspection
 
-## Technologies Used
+Technologies Used
 
 - HTML5
 - CSS3
 - Visual Studio Code
 
-## Project Structure
+Project Structure
 
-```text
-day-13-mini-project/
+Day-13-mini-project/
 │
 ├── README.md
 ├── index.html
@@ -45,24 +44,21 @@ day-13-mini-project/
 │   └── style.css
 │
 └── Screenshots/
-    ├── Screenshot-1.png
-    ├── Screenshot-2.png
-    ├── Screenshot-3.png
-    └── Screenshot-4.png
-```
+    ├── desktop-form.jpg
+    └── box-model.jpg
 
-## How to Run
+How to Run
 
 1. Open the project folder in Visual Studio Code.
 2. Open index.html.
 3. Run the project using Live Server.
 4. View the Student Registration Form in the browser.
 
-## Learning Outcome
+Learning Outcome
 
 Learned how to apply CSS Box Model concepts, manage spacing using CSS variables, and create a clean and responsive registration form.
 
 ---
 
-Tech Fellows | 90-Day MERN Internship  
+Tech Fellows | 90-Day MERN Internship
 Day 13 – Mini Project
