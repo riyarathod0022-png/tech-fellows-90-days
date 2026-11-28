@@ -1,0 +1,357 @@
+/* =========================================
+   DAY 13: CSS BOX MODEL AND SPACING
+   Tech Fellows 90-Day MERN Internship
+========================================= */
+
+/* GLOBAL RESET */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* SPACING SCALE */
+:root {
+    --space-1: 0.5rem;   /* 8px */
+    --space-2: 1rem;     /* 16px */
+    --space-3: 1.5rem;   /* 24px */
+    --space-4: 2rem;     /* 32px */
+}
+
+/* GENERAL STYLING */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fa;
+    color: #263445;
+    line-height: 1.6;
+}
+
+.header {
+    background-color: #173b5e;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.header h1 {
+    margin-bottom: 8px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    border: 1px solid #dce3eb;
+}
+
+.section h2 {
+    color: #173b5e;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #dce3eb;
+    padding-bottom: 8px;
+}
+
+/* =========================================
+   TASK 1: BOX ANATOMY
+========================================= */
+
+.content-box {
+    width: 200px;
+    height: 100px;
+    padding: 20px;
+    border: 5px solid navy;
+    margin: 30px;
+    background-color: #c9e4f5;
+
+    box-sizing: content-box;
+
+    /* Content: 200px x 100px
+       Padding box: 240px x 140px
+       Visible border box: 250px x 150px
+       Total space with margin: 310px x 210px */
+}
+
+/* =========================================
+   TASK 2: BOX SIZING
+========================================= */
+
+.border-box {
+    width: 200px;
+    height: 100px;
+    padding: 20px;
+    border: 5px solid navy;
+    margin: 30px;
+    background-color: #d5e9d8;
+
+    box-sizing: border-box;
+
+    /* Visible width: 200px
+       Visible height: 100px
+       Content width: 150px
+       Content height: 50px
+       Total width with margin: 260px
+       Difference in visible width: 50px
+       compared with Task 1. */
+}
+
+/* =========================================
+   TASK 3: PADDING SHORTHAND
+========================================= */
+
+.padding-box {
+    display: inline-block;
+    background-color: #dceafa;
+    border: 2px solid #315f87;
+    margin: 10px;
+    color: #173b5e;
+    font-weight: bold;
+}
+
+.padding-one {
+    padding: 10px;
+
+    /* Top: 10px, Right: 10px,
+       Bottom: 10px, Left: 10px */
+}
+
+.padding-two {
+    padding: 10px 30px;
+
+    /* Top: 10px, Right: 30px,
+       Bottom: 10px, Left: 30px */
+}
+
+.padding-three {
+    padding: 10px 30px 20px;
+
+    /* Top: 10px, Right: 30px,
+       Bottom: 20px, Left: 30px */
+}
+
+.padding-four {
+    padding: 5px 10px 15px 20px;
+
+    /* Top: 5px, Right: 10px,
+       Bottom: 15px, Left: 20px */
+}
+
+/* =========================================
+   TASK 4: CENTERING WITH MAX-WIDTH
+========================================= */
+
+.responsive-container {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    border: 1px solid navy;
+    padding: 20px;
+    background-color: #e3f0fc;
+
+    /* Centers horizontally with equal margins.
+       Shrinks on narrow screens because of width: 100%. */
+}
+
+.fixed-container {
+    width: 600px;
+    margin: 20px auto;
+    border: 1px solid #c05a5a;
+    padding: 20px;
+    background-color: #fbe5e5;
+
+    /* Fixed width of 600px.
+       Can overflow on narrow screens. */
+}
+
+/* =========================================
+   TASK 5: MARGIN COLLAPSING
+========================================= */
+
+.first-paragraph {
+    margin-bottom: 40px;
+    background-color: #e5effa;
+    padding: 12px;
+
+    /* Expected gap: 60px (40px + 20px).
+       Actual gap: 40px due to vertical margin collapsing. */
+}
+
+.second-paragraph {
+    margin-top: 20px;
+    background-color: #e1f2e5;
+    padding: 12px;
+
+    /* Adjacent vertical margins collapse.
+       The larger margin (40px) is used. */
+}
+
+/* =========================================
+   TASK 6: INLINE VS INLINE-BLOCK
+========================================= */
+
+.inline-demo,
+.inline-block-demo {
+    margin-bottom: 20px;
+}
+
+.inline-item,
+.inline-block-item {
+    width: 150px;
+    height: 50px;
+    margin-top: 20px;
+    background-color: #dceafa;
+    border: 2px solid #315f87;
+    color: #173b5e;
+    text-align: center;
+
+    /* Inline elements ignore width, height
+       and vertical margins. */
+}
+
+.inline-block-item {
+    display: inline-block;
+
+    /* Inline-block respects width, height,
+       padding and vertical margins. */
+}
+
+.button-link {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: #173b5e;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+
+    /* Inline-block makes the anchor look like a button. */
+}
+
+/* =========================================
+   TASK 7: BORDERS, RADIUS AND SHADOW
+========================================= */
+
+.card {
+    padding: 20px;
+    border: 2px solid #315f87;
+    border-bottom: 4px solid #d18b45;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background-color: #f8fbff;
+    max-width: 350px;
+    margin-bottom: 25px;
+
+    /* 2px border, 4px bottom border,
+       12px rounded corners and soft shadow. */
+}
+
+.card h3 {
+    color: #173b5e;
+    margin-bottom: 8px;
+}
+
+.circle {
+    width: 100px;
+    height: 100px;
+    background-color: #6b8eae;
+    border-radius: 50%;
+
+    /* Equal width and height with 50% radius
+       creates a circle. */
+}
+
+/* =========================================
+   TASK 8: FORM SPACING
+========================================= */
+
+.form-container {
+    max-width: 500px;
+    padding: 20px;
+    background-color: #f4f7fb;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+}
+
+/* Initial experiment WITHOUT border-box */
+.form-container input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #9caec0;
+    border-radius: 8px;
+
+    box-sizing: content-box;
+
+    /* Initial test: 100% width plus padding
+       and border makes the input overflow.
+       A horizontal scrollbar may appear. */
+}
+
+.field {
+    margin-bottom: var(--space-3);
+
+    /* Uses the spacing scale for consistent field gaps. */
+}
+
+.field label {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-weight: bold;
+    color: #263445;
+}
+
+.submit-button {
+    padding: 10px 25px;
+    background-color: #173b5e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* FINAL FORM FIX */
+.form-container.fixed input {
+    box-sizing: border-box;
+
+    /* Final fix: width includes padding and border.
+       Input stays inside its container without overflow. */
+}
+
+/* =========================================
+   TASK 9: DEBUG CHALLENGE
+========================================= */
+
+.debug-card {
+    width: 300px; /* Mistake 1: Added missing px unit */
+    padding: 10px 20px 30px 40px; /* Mistake 2: Removed fifth value */
+    margin: 0 auto; /* Mistake 3: Replaced center with auto */
+    border: 2px solid red; /* Mistake 4: Removed invalid extra values */
+    border-radius: 10px; /* Mistake 5: Added missing px unit */
+    box-sizing: border-box; /* Mistake 6: Corrected border to border-box */
+    background-color: #fce8e8;
+    color: #263445;
+}
+
+.debug-card h3 {
+    margin-bottom: 10px;
+    color: #a52a2a;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    background-color: #173b5e;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
