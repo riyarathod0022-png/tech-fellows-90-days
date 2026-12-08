@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 15 | Display, Position and z-index</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+    <!-- Sticky Header -->
+    <div class="sticky-parent">
+        <header class="site-header">
+            <div class="brand">CSS Layout Lab</div>
+
+            <nav class="navbar">
+                <a href="#task1">Display</a>
+                <a href="#task2">Position</a>
+                <a href="#task4">Overlay</a>
+                <a href="#task7">z-index</a>
+                <a href="#task8">Anchors</a>
+            </nav>
+        </header>
+    </div>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="day-label">TECH FELLOWS | DAY 15</span>
+            <h1>Display, Position<br>and z-index</h1>
+            <p>Learning CSS layout through practical experiments.</p>
+            <a href="#task1" class="primary-btn">Explore Tasks ↓</a>
+        </section>
+
+        <!-- TASK 1 -->
+        <section class="task-card" id="task1">
+            <span class="task-number">TASK 01</span>
+            <h2>Three Ways to Hide Elements</h2>
+            <p class="description">Compare three CSS hiding methods.</p>
+
+            <h3>1. display: none</h3>
+            <div class="demo-row">
+                <button class="demo-box">Box 1</button>
+                <button class="demo-box hide-display">Box 2</button>
+                <button class="demo-box">Box 3</button>
+            </div>
+
+            <h3>2. visibility: hidden</h3>
+            <div class="demo-row">
+                <button class="demo-box">Box 1</button>
+                <button class="demo-box hide-visibility">Box 2</button>
+                <button class="demo-box">Box 3</button>
+            </div>
+
+            <h3>3. opacity: 0</h3>
+            <div class="demo-row">
+                <button class="demo-box">Box 1</button>
+                <button class="demo-box hide-opacity">Box 2</button>
+                <button class="demo-box">Box 3</button>
+            </div>
+
+            <p class="note">
+                display: none removes the element and its space.
+                visibility: hidden hides the element but keeps its space.
+                opacity: 0 makes the element invisible but keeps its space
+                and clickability.
+            </p>
+        </section>
+
+        <!-- TASK 2 -->
+        <section class="task-card" id="task2">
+            <span class="task-number">TASK 02</span>
+            <h2>Relative Position</h2>
+            <p class="description">Move a box without disturbing its neighbors.</p>
+
+            <div class="position-stage">
+                <div class="position-box">Box 1</div>
+                <div class="position-box relative-demo">Relative Box</div>
+                <div class="position-box">Box 3</div>
+            </div>
+
+            <p class="note">
+                The relative box moves 20px down and 30px right.
+                Its original space remains reserved, so its neighbors do not move.
+                Change position to static to see that top and left are ignored.
+            </p>
+        </section>
+
+        <!-- TASK 3 -->
+        <section class="task-card" id="task3">
+            <span class="task-number">TASK 03</span>
+            <h2>Absolute Badge</h2>
+            <p class="description">Place a New badge at the card's top-right corner.</p>
+
+            <div class="badge-card">
+                <span class="new-badge">NEW</span>
+                <div class="badge-icon">✦</div>
+                <h3>Featured Project</h3>
+                <p>This card uses relative positioning as a reference point.</p>
+            </div>
+
+            <p class="note">
+                The card has position: relative and the badge has
+                position: absolute. If relative is removed, the badge moves
+                to the nearest positioned ancestor or the page.
+            </p>
+        </section>
+
+        <!-- TASK 4 -->
+        <section class="task-card" id="task4">
+            <span class="task-number">TASK 04</span>
+            <h2>Centering and Overlay</h2>
+            <p class="description">Center text and add a full-cover overlay.</p>
+
+            <div class="overlay-demo">
+  <div class="centered-text">Centered Text</div>
+  <div class="cover-overlay"></div>
+</div>
+            <p class="note">
+                top: 50%, left: 50% and transform: translate(-50%, -50%)
+                center the text. The overlay covers the parent using inset: 0.
+            </p>
+        </section>
+
+        <!-- TASK 5 -->
+        <section class="task-card" id="task5">
+            <span class="task-number">TASK 05</span>
+            <h2>Fixed Back-to-Top Button</h2>
+            <p class="description">Scroll down and observe the fixed button.</p>
+
+            <div class="fixed-info">
+                <span class="fixed-icon">↑</span>
+                <h3>Always Within Reach</h3>
+                <p>The Back to Top button stays at the bottom-right of the screen.</p>
+            </div>
+
+            <!-- Eight paragraphs for long-page scrolling -->
+            <div class="reading-content">
+                <p>Paragraph 1: CSS helps us control the layout of a webpage.</p>
+                <p>Paragraph 2: Display determines how elements appear on the page.</p>
+                <p>Paragraph 3: Relative positioning moves an element from its original place.</p>
+                <p>Paragraph 4: Absolute positioning places an element relative to a positioned ancestor.</p>
+                <p>Paragraph 5: Fixed positioning keeps an element attached to the browser window.</p>
+                <p>Paragraph 6: Sticky positioning helps headers remain visible while scrolling.</p>
+                <p>Paragraph 7: The z-index property controls the stacking order of elements.</p>
+                <p>Paragraph 8: Smooth scrolling improves navigation between webpage sections.</p>
+            </div>
+
+            <p class="note">
+                A fixed element is removed from normal flow.
+                It does not reserve its original space in the page.
+            </p>
+        </section>
+
+        <!-- TASK 6 -->
+        <section class="task-card" id="task6">
+            <span class="task-number">TASK 06</span>
+            <h2>Sticky Header</h2>
+            <p class="description">Observe the navigation header while scrolling.</p>
+
+            <div class="sticky-info">
+                <h3>Try Scrolling This Page!</h3>
+                <p>The navigation header stays at the top of the screen.</p>
+            </div>
+
+            <p class="note">
+                Sticky needs a top value and a suitable scrolling parent.
+                If overflow: hidden is added to its parent, sticky may stop
+                working as expected. Remove overflow to restore normal behavior.
+            </p>
+        </section>
+
+        <!-- TASK 7 -->
+        <section class="task-card" id="task7">
+            <span class="task-number">TASK 07</span>
+            <h2>z-index and Stacking Order</h2>
+            <p class="description">Higher z-index values appear in front.</p>
+
+            <div class="stacking-stage">
+                <div class="stack-box stack-one">z-index: 1</div>
+                <div class="stack-box stack-two">z-index: 2</div>
+                <div class="stack-box stack-three">z-index: 3</div>
+            </div>
+
+            <h3>Static vs Relative</h3>
+
+            <div class="z-index-test">
+                <div class="static-z-box">Static: z-index ignored</div>
+                <div class="relative-z-box">Relative: z-index works</div>
+            </div>
+
+            <p class="note">
+                z-index does not work on position: static.
+                Adding position: relative allows z-index to work.
+            </p>
+        </section>
+
+        <!-- TASK 8 -->
+        <section class="task-card" id="task8">
+            <span class="task-number">TASK 08</span>
+            <h2>Anchor Links</h2>
+            <p class="description">Navigate between four sections under the sticky header.</p>
+
+            <nav class="anchor-nav">
+                <a href="#section-one">Section 1</a>
+                <a href="#section-two">Section 2</a>
+                <a href="#section-three">Section 3</a>
+                <a href="#section-four">Section 4</a>
+            </nav>
+
+            <div class="anchor-section" id="section-one">
+                <h3>Section One</h3>
+                <p>Anchor links help users navigate directly to a specific section.</p>
+            </div>
+
+            <div class="anchor-section" id="section-two">
+                <h3>Section Two</h3>
+                <p>CSS smooth scrolling makes navigation more pleasant.</p>
+            </div>
+
+            <div class="anchor-section" id="section-three">
+                <h3>Section Three</h3>
+                <p>Scroll margin creates space above the target heading.</p>
+            </div>
+
+            <div class="anchor-section" id="section-four">
+                <h3>Section Four</h3>
+                <p>The heading stays visible below the sticky header.</p>
+            </div>
+
+            <p class="note">
+                scroll-behavior: smooth enables smooth scrolling.
+                scroll-margin-top: 4.5rem prevents headings from hiding under the header.
+            </p>
+        </section>
+
+        <!-- TASK 9 -->
+        <section class="task-card" id="task9">
+            <span class="task-number">TASK 09</span>
+            <h2>Debug Challenge</h2>
+            <p class="description">Seven CSS mistakes identified and corrected.</p>
+
+            <div class="debug-result">
+                <div class="debug-icon">✓</div>
+                <h3>All 7 CSS Mistakes Fixed!</h3>
+                <p>Check the corrected CSS and comments below.</p>
+            </div>
+
+            <pre class="code-sample"><code>/* FIX 1: Sticky needs a top value. */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* FIX 2: Added px unit to top. */
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+/* FIX 3: Added missing semicolon. */
+.card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* FIX 4: Added comma in translate().
+   FIX 5: Replaced invalid high with a number. */
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+}
+
+/* FIX 6: center is not a valid position value.
+   FIX 7: inline_block must be inline-block. */
+.box {
+    position: relative;
+    display: inline-block;
+}</code></pre>
+
+            <p class="note">
+                overflow: hidden is valid CSS, but it can clip an absolute
+                badge that extends outside the card.
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <h2>Day 15 Completed!</h2>
+            <p>Tech Fellows | 90-Day MERN Internship</p>
+            <p>Learning • Practicing • Building</p>
+        </footer>
+
+    </main>
+
+    <!-- Fixed Back-to-Top Button -->
+    <a href="#top" class="back-to-top" aria-label="Back to top">↑</a>
+
+</body>
+</html>
