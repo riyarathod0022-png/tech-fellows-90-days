@@ -1,0 +1,680 @@
+/* =========================================
+   DAY 15 - DISPLAY, POSITION AND Z-INDEX
+   Tech Fellows | 90-Day MERN Internship
+========================================= */
+
+/* BASIC RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f5fc;
+    color: #302746;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
+.sticky-parent {
+    /* Keep overflow visible for normal sticky behavior.
+       Experiment: overflow: hidden may stop sticky from
+       working as expected. */
+    overflow: visible;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #2e2048;
+    color: white;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.navbar {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: #d7b8ff;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    background: linear-gradient(135deg, #e9ddff, #f9e9f2);
+    padding: 65px 35px;
+    margin: 35px 0;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.day-label {
+    display: inline-block;
+    color: #7551a4;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+    color: #392455;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #675b77;
+    margin-bottom: 25px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #7545a3;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: #503073;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   COMMON TASK CARDS
+========================================= */
+
+.task-card {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    border: 1px solid #e8e0f1;
+    box-shadow: 0 5px 18px rgba(57, 36, 85, 0.05);
+    scroll-margin-top: 5rem;
+}
+
+.task-number {
+    display: inline-block;
+    color: #8056ad;
+    background: #f0e8fb;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.task-card h2 {
+    color: #392455;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.task-card h3 {
+    font-size: 16px;
+    margin: 20px 0 10px;
+    color: #594070;
+}
+
+.description {
+    color: #81768e;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.note {
+    background: #f2edfa;
+    border-left: 4px solid #8455b5;
+    padding: 13px;
+    margin-top: 22px;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #59466e;
+}
+
+/* =========================================
+   TASK 1 - THREE WAYS TO HIDE
+========================================= */
+
+/* Inline-block places boxes in a row.
+   The hidden boxes keep their layout space
+   with visibility: hidden and opacity: 0. */
+.demo-row {
+    display: block;
+    padding: 15px;
+    background: #faf8fd;
+    border: 1px dashed #d8c8eb;
+    border-radius: 10px;
+}
+
+/* Each box behaves like an inline-block element. */
+.demo-box {
+    display: inline-block;
+    margin: 5px;
+    background: #7953a8;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* display: none removes the element and its space.
+   It cannot be clicked because it is not displayed. */
+.hide-display {
+    display: none;
+}
+
+/* visibility: hidden hides the element but keeps its space.
+   It cannot be clicked while hidden. */
+.hide-visibility {
+    visibility: hidden;
+}
+
+/* opacity: 0 makes the element invisible but keeps its space.
+   It can still be clicked and focused. */
+.hide-opacity {
+    opacity: 0;
+}
+
+/* =========================================
+   TASK 2 - RELATIVE POSITION
+========================================= */
+
+.position-stage {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #faf8fd;
+    padding: 35px 15px;
+    border-radius: 10px;
+}
+
+.position-box {
+    background: #9a76bd;
+    color: white;
+    padding: 18px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Relative moves from its original position.
+   Its original space remains reserved.
+   Neighbors do not move. */
+.relative-demo {
+    position: relative;
+    top: 20px;
+    left: 30px;
+    background: #503073;
+}
+
+/* Experiment: change position to static.
+   Then top and left are ignored. */
+
+/* =========================================
+   TASK 3 - ABSOLUTE BADGE
+========================================= */
+
+.badge-card {
+    position: relative;
+    background: linear-gradient(135deg, #eee4fc, #f9eaf4);
+    border-radius: 12px;
+    padding: 35px 25px;
+    max-width: 420px;
+    margin: 25px auto;
+    text-align: center;
+
+    /* Keep overflow visible so the outside badge
+       does not get clipped. */
+}
+
+.badge-icon {
+    font-size: 38px;
+    color: #8056ad;
+}
+
+.badge-card h3 {
+    color: #392455;
+    margin: 10px 0;
+}
+
+.badge-card p {
+    font-size: 14px;
+    color: #71627e;
+}
+
+/* Absolute badge uses the card as its reference.
+   Without relative on the card, it moves to the
+   nearest positioned ancestor or the page. */
+.new-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #e65d91;
+    color: white;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* =========================================
+   TASK 4 - CENTERING AND OVERLAY
+========================================= */
+
+.overlay-demo {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #7545a3;
+}
+
+.centered-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    color: white;
+    font-weight: bold;
+}
+
+.cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+/* =========================================
+   TASK 5 - FIXED BUTTON
+========================================= */
+
+.fixed-info {
+    background: #eee6f9;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.fixed-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #8056ad;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.fixed-info h3 {
+    margin: 5px 0;
+}
+
+.fixed-info p {
+    font-size: 14px;
+    color: #6e617c;
+}
+
+/* Eight paragraphs create a long scrolling page. */
+.reading-content {
+    margin-top: 20px;
+}
+
+.reading-content p {
+    background: #faf8fd;
+    border-left: 3px solid #a88bd0;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    color: #675b77;
+    font-size: 14px;
+}
+
+/* Fixed elements stay attached to the viewport.
+   They are removed from normal flow and reserve no space. */
+.back-to-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 200;
+    background: #7545a3;
+    color: white;
+    text-decoration: none;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 25px;
+    box-shadow: 0 4px 12px rgba(46, 32, 72, 0.3);
+    transition: 0.3s;
+}
+
+.back-to-top:hover {
+    background: #503073;
+    transform: translateY(-4px);
+}
+
+/* =========================================
+   TASK 6 - STICKY HEADER
+========================================= */
+
+.sticky-info {
+    background: #f0e8fb;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.sticky-info p {
+    font-size: 14px;
+    color: #71627e;
+}
+
+/* Sticky requires a top value.
+   An ancestor with overflow: hidden, auto or scroll
+   can change the sticky scrolling container.
+   Restore overflow: visible for normal page scrolling. */
+
+/* =========================================
+   TASK 7 - Z-INDEX AND STACKING ORDER
+========================================= */
+
+.stacking-stage {
+    position: relative;
+    height: 245px;
+    background: #faf8fd;
+    border: 1px dashed #d8c8eb;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.stack-box {
+    position: absolute;
+    width: 145px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* z-index 1 appears behind 2 and 3. */
+.stack-one {
+    top: 20px;
+    left: 20px;
+    background: #ad91d2;
+    z-index: 1;
+}
+
+/* z-index 2 appears above 1. */
+.stack-two {
+    top: 55px;
+    left: 95px;
+    background: #8056ad;
+    z-index: 2;
+}
+
+/* z-index 3 appears above 1 and 2. */
+.stack-three {
+    top: 90px;
+    left: 170px;
+    background: #503073;
+    z-index: 3;
+}
+
+.z-index-test {
+    position: relative;
+    min-height: 125px;
+    background: #faf8fd;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* z-index does not work on static elements. */
+.static-z-box {
+    position: static;
+    z-index: 99;
+    background: #d8c8eb;
+    color: #392455;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+/* Position relative allows z-index to work. */
+.relative-z-box {
+    position: relative;
+    z-index: 4;
+    background: #8056ad;
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+/* =========================================
+   TASK 8 - ANCHOR LINKS
+========================================= */
+
+.anchor-nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0 20px;
+}
+
+.anchor-nav a {
+    background: #7545a3;
+    color: white;
+    text-decoration: none;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.anchor-nav a:hover {
+    background: #503073;
+}
+
+.anchor-section {
+    background: #faf8fd;
+    border: 1px solid #e6dcef;
+    padding: 18px;
+    border-radius: 9px;
+    margin-bottom: 14px;
+
+    /* Keeps anchor headings visible below sticky header. */
+    scroll-margin-top: 4.5rem;
+}
+
+.anchor-section h3 {
+    margin: 0 0 5px;
+}
+
+.anchor-section p {
+    font-size: 14px;
+    color: #71627e;
+}
+
+/* =========================================
+   TASK 9 - DEBUG CHALLENGE
+========================================= */
+
+/* FIX 1: Added top: 0 because sticky needs an offset. */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* FIX 2: Added px unit to top. */
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+/* FIX 3: Added missing semicolon after position. */
+.card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* FIX 4: Added comma between translate values.
+   FIX 5: Replaced invalid z-index: high with 1000. */
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+}
+
+/* FIX 6: center is not a valid position value.
+   FIX 7: inline_block must be inline-block. */
+.box {
+    position: relative;
+    display: inline-block;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 25px;
+    background: #2e2048;
+    color: white;
+    border-radius: 15px 15px 0 0;
+}
+
+.footer h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.footer p {
+    color: #d4c5e8;
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .navbar {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 45px 15px;
+    }
+
+    .task-card {
+        padding: 20px 15px;
+    }
+
+    .task-card h2 {
+        font-size: 21px;
+    }
+
+    .stack-box {
+        width: 115px;
+        height: 95px;
+        font-size: 11px;
+    }
+
+    .stack-two {
+        left: 65px;
+    }
+
+    .stack-three {
+        left: 110px;
+    }
+
+    .back-to-top {
+        width: 43px;
+        height: 43px;
+        bottom: 1rem;
+        right: 1rem;
+    }
+}
+
+footer {
+    width: 100vw;
+    box-sizing: border-box;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
