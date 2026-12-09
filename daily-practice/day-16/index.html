@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Day 16 CSS practice: Flexbox, Grid and Responsive Design">
+    <title>Day 16 - CSS Wrap-Up</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <h1>CSS Wrap-Up</h1>
+            <p>Day 16 | Flexbox, Grid & Responsive Design</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>CSS Practice Playground</h2>
+            <p>Explore Flexbox, CSS Grid, responsive layouts and CSS transitions.</p>
+        </section>
+
+        <!-- TASK 1: FLEX-GROW -->
+        <section class="task-section">
+            <h2>Task 1: Flex-Grow</h2>
+
+            <h3>Equal Growth (1, 1, 1)</h3>
+            <div class="grow-container grow-equal">
+                <div class="grow-box">Box 1</div>
+                <div class="grow-box">Box 2</div>
+                <div class="grow-box">Box 3</div>
+            </div>
+
+            <h3>Different Growth (1, 2, 1)</h3>
+            <div class="grow-container grow-different">
+                <div class="grow-box">Box 1</div>
+                <div class="grow-box">Box 2</div>
+                <div class="grow-box">Box 3</div>
+            </div>
+
+            <h3>Fixed and Flexible Boxes</h3>
+            <div class="grow-container grow-fixed">
+                <div class="grow-box">Flexible 1</div>
+                <div class="grow-box fixed-box">Fixed 200px</div>
+                <div class="grow-box">Flexible 2</div>
+            </div>
+        </section>
+
+        <!-- TASK 2: FLEX WRAPPING -->
+        <section class="task-section">
+            <h2>Task 2: Wrapping Card Row</h2>
+
+            <div class="card-container">
+                <div class="card">Card 1</div>
+                <div class="card">Card 2</div>
+                <div class="card">Card 3</div>
+                <div class="card">Card 4</div>
+                <div class="card">Card 5</div>
+                <div class="card">Card 6</div>
+                <div class="card">Card 7</div>
+                <div class="card">Card 8</div>
+            </div>
+
+            <p class="task-note">
+                Resize the browser to observe how the cards wrap into new rows.
+            </p>
+        </section>
+
+        <!-- TASK 3: STICKY FOOTER -->
+        <section class="task-section">
+            <h2>Task 3: Sticky Footer</h2>
+            <p>
+                This page uses Flexbox to keep the footer at the bottom
+                when content is short.
+            </p>
+        </section>
+
+        <!-- TASK 4: GRID BASICS -->
+        <section class="task-section">
+            <h2>Task 4: Grid Basics</h2>
+
+            <h3>Three Equal Columns - repeat(3, 1fr)</h3>
+            <div class="grid-container grid-three">
+                <div class="grid-box">1</div>
+                <div class="grid-box">2</div>
+                <div class="grid-box">3</div>
+                <div class="grid-box">4</div>
+                <div class="grid-box">5</div>
+                <div class="grid-box">6</div>
+                <div class="grid-box">7</div>
+                <div class="grid-box">8</div>
+                <div class="grid-box">9</div>
+            </div>
+
+            <h3>Different Ratios - 1fr 2fr 1fr</h3>
+            <div class="grid-container grid-ratio">
+                <div class="grid-box">1</div>
+                <div class="grid-box">2</div>
+                <div class="grid-box">3</div>
+                <div class="grid-box">4</div>
+                <div class="grid-box">5</div>
+                <div class="grid-box">6</div>
+                <div class="grid-box">7</div>
+                <div class="grid-box">8</div>
+                <div class="grid-box">9</div>
+            </div>
+
+            <h3>Fixed and Flexible - 250px 1fr</h3>
+            <div class="grid-container grid-fixed">
+                <div class="grid-box">1</div>
+                <div class="grid-box">2</div>
+                <div class="grid-box">3</div>
+                <div class="grid-box">4</div>
+                <div class="grid-box">5</div>
+                <div class="grid-box">6</div>
+                <div class="grid-box">7</div>
+                <div class="grid-box">8</div>
+                <div class="grid-box">9</div>
+            </div>
+        </section>
+
+        <!-- TASK 5: AUTO-FIT GALLERY -->
+        <section class="task-section">
+            <h2>Task 5: Auto-Fit Gallery</h2>
+
+            <h3>Eight Gallery Items</h3>
+            <div class="gallery gallery-eight">
+                <div class="gallery-item">Item 1</div>
+                <div class="gallery-item">Item 2</div>
+                <div class="gallery-item">Item 3</div>
+                <div class="gallery-item">Item 4</div>
+                <div class="gallery-item">Item 5</div>
+                <div class="gallery-item">Item 6</div>
+                <div class="gallery-item">Item 7</div>
+                <div class="gallery-item">Item 8</div>
+            </div>
+
+            <h3>Three Items - Auto-Fit</h3>
+            <div class="gallery auto-fit-gallery">
+                <div class="gallery-item">Item 1</div>
+                <div class="gallery-item">Item 2</div>
+                <div class="gallery-item">Item 3</div>
+            </div>
+
+            <h3>Three Items - Auto-Fill</h3>
+            <div class="gallery auto-fill-gallery">
+                <div class="gallery-item">Item 1</div>
+                <div class="gallery-item">Item 2</div>
+                <div class="gallery-item">Item 3</div>
+            </div>
+        </section>
+
+        <!-- TASK 6: GRID AREAS -->
+        <section class="task-section">
+            <h2>Task 6: Grid Areas</h2>
+
+            <div class="page-layout">
+                <div class="layout-header">Header</div>
+                <aside class="layout-sidebar">Sidebar</aside>
+                <div class="layout-main">Main Content</div>
+                <div class="layout-footer">Footer</div>
+            </div>
+        </section>
+
+        <!-- TASK 7: GRID SPANNING -->
+        <section class="task-section">
+            <h2>Task 7: Grid Spanning</h2>
+
+            <div class="spanning-grid">
+                <div class="span-box box-one">Box 1 (2 Columns)</div>
+                <div class="span-box box-two">Box 2 (2 Rows)</div>
+                <div class="span-box">Box 3</div>
+                <div class="span-box">Box 4</div>
+                <div class="span-box">Box 5</div>
+                <div class="span-box">Box 6</div>
+                <div class="span-box">Box 7</div>
+                <div class="span-box">Box 8</div>
+                <div class="span-box">Box 9</div>
+                <div class="span-box box-full">Box 10 (Full Width)</div>
+            </div>
+        </section>
+
+        <!-- TASK 8: RESPONSIVE BASICS -->
+        <section class="task-section responsive-section">
+            <h2>Task 8: Responsive Basics</h2>
+
+            <h3 class="responsive-heading">Responsive Design</h3>
+
+            <img
+                class="responsive-image"
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200"
+                alt="Laptop displaying a web development workspace"
+            >
+
+            <p class="responsive-text">
+                A responsive website adjusts its layout according to
+                the screen size of mobile phones, tablets and desktops.
+            </p>
+        </section>
+
+        <!-- TASK 9: TRANSITIONS -->
+        <section class="task-section">
+            <h2>Task 9: Transitions</h2>
+
+            <div class="transition-card">
+                <h3>Hover Effect Card</h3>
+                <p>Move your mouse over this card to see the transition.</p>
+            </div>
+
+            <button class="demo-button">Hover Me</button>
+        </section>
+
+        <!-- TASK 10: DEBUG CHALLENGE -->
+        <section class="task-section">
+            <h2>Task 10: Debug Challenge</h2>
+
+            <div class="debug-gallery">
+                <div class="debug-card">Debug Box 1</div>
+                <div class="debug-card">Debug Box 2</div>
+                <div class="debug-card">Debug Box 3</div>
+            </div>
+
+            <p class="task-note">
+                CSS mistakes have been corrected and documented in style.css.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Tech Fellows | 90-Day MERN Internship | Day 16</p>
+        <p>Flexbox • Grid • Responsive Design</p>
+    </footer>
+
+</body>
+</html>
